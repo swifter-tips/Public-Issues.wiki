@@ -1,1 +1,1 @@
-## Version 1.0.0 (Not Released)
+## Version 1.0.0 (Released in 2014.09.19)
