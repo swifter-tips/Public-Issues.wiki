@@ -1,3 +1,9 @@
+## 版本 1.1.2 (2014 年 12 月 2 日)
+- 《default 参数》]中的错别字，“常亮”应该为“常量”。
+- 《Selector》中示例代码 `func aMethod(external paramName: String) { ... }` 中 `String` 应为 `AnyObject!`，否则会导致程序崩溃（因为 Swift 的原生 `String` 并没有实现 `NSCopying`）。
+- 《获取对象类型》 中由于 API 变更，使用 `objc_getClass` 和 objc runtime 获取对象类型的方法已经不再有效。新的 API 需要与 `UnsafePointer` 有关，已经超出章节内容，故将该部分内容删除。
+- 《多类型和容器》 中由于 Swift 类型推断和字面量转换的改善，原来的陷阱基本都已经消除，因此本节进行了一些简化，去掉了过时的内容。
+
 ## 版本 1.1.1 (2014 年 11 月 7 日)
 
 - 《闭包歧义》中的内容在 Swift 1.1 中已经发生了变化，因此重写了这一节。
