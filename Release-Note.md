@@ -1,5 +1,13 @@
+### 版本 1.2.0 (2015 年 2 月 10 日)
+
+- 《static 和 class》一节针对 Swift 1.2 进行了更新。Swift 1.2 中 protocol 中定义的“类方法”需要使用 static 而非 class。
+- 《多类型和容器》中的错别字，“不知名”应该为“不指明”。
+- 《内存管理，weak 和 unowned》 中标注例子中标注错误，标注中的逗号应该是冒号。
+- 《Reflection 和 MirrorType》一节代码中遗漏了一个引号。
+- 《Any 和 AnyObject》 修正了一处赋值时的代码警告。
+
 ## 版本 1.1.2 (2014 年 12 月 2 日)
-- 《default 参数》]中的错别字，“常亮”应该为“常量”。
+- 《default 参数》中的错别字，“常亮”应该为“常量”。
 - 《Selector》中示例代码 `func aMethod(external paramName: String) { ... }` 中 `String` 应为 `AnyObject!`，否则会导致程序崩溃（因为 Swift 的原生 `String` 并没有实现 `NSCopying`）。
 - 《获取对象类型》 中由于 API 变更，使用 `objc_getClass` 和 objc runtime 获取对象类型的方法已经不再有效。新的 API 需要与 `UnsafePointer` 有关，已经超出章节内容，故将该部分内容删除。
 - 《多类型和容器》 中由于 Swift 类型推断和字面量转换的改善，原来的陷阱基本都已经消除，因此本节进行了一些简化，去掉了过时的内容。
