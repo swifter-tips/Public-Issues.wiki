@@ -1,3 +1,18 @@
+### 1.2.1 (2015 年 2 月 25 日)
+
+- 《@autoclosure 和 ??》以及其他出现 `@autoclosure` 的章节中，将 `@autoclosure` 的位置进行了调整。现在 `@autoclosure` 作为参数名的修饰，而非参数类型的修饰。
+- 《闭包歧义》] Swift 1.2 中闭包歧义的使用将由编译器给出错误。在保留 Swift 1.1 及之前的讨论的前提下，补充说明了 Swift 1.2 版本以后的闭包歧义的处理和避免策略。
+- 《获取对象类型》删除了过时内容和已经无效的黑科技，补充了 `dynamicType` 对内建 Swift 类型的用法说明。
+- 《单例》现在可以直接使用类常量/变量，因此更新了推荐的单例写法。
+- 《static 和 class》中更新了类常/变量的用法。
+- 《@UIApplicationMain》中 `C_ARGC` 和 `C_ARGV` 分别被 `Process.argc` 和 `Process.unsafeArgv` 替代。
+- 《COpaquePointer 和 CFunctionPointer》更新了一处 API 的参数名。
+- 《类型转换》使用意义明确的 Swift 1.2 版本的 `as!` 进行强制转换。
+- 《数学和数字》作为补充，添加了 `Darwin` 中判定 NAN 的方法 `isnan`。
+- 《Swift 命令行工具》中新增了新版本中不需要 `xcrun` 的说明。
+- 《方法参数名称省略》中的一处 API 的 unwrap 更新。
+- 《C 代码调用和 @asmname》修正了一个头文件引入的错误。
+
 ### 版本 1.2.0 (2015 年 2 月 10 日)
 
 - 《static 和 class》一节针对 Swift 1.2 进行了更新。Swift 1.2 中 protocol 中定义的“类方法”需要使用 static 而非 class。
