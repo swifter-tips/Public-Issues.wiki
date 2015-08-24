@@ -1,3 +1,53 @@
+## 2.0.0 (2015 年 8 月 24 日)
+
+2.0.0 版本是本书的一个重大更新。根据 Swift 2.0 的内容重新修订了本书，包括对新内容的扩展和过时内容的删除。新版本中对原来的 tips 进行了归类整理，将全书大致分为三个部分，以方便读者阅读查阅。另外，为了阅读效果，对全书的排版和字体等进行了大幅调整。
+
+这一年来随着 Swift 的逐渐变化，书中有不少示例代码的用法已经和现在版本的 Swift 有所区别，因此在这次修订中对所有的代码都在 Swift 2.0 环境下进行了再次的验证和修改。现在本书的所有代码例子已经附在 Swifter.playground 文件中，一并提供给读者进行参考。
+
+### 新增条目
+
+- 《Protocol Extension》
+- 《where 和模式匹配》
+- 《错误和异常处理》：代替了原来的错误处理一节。因为 Swift 2 中引入了异常处理的机制，因此现在对于发生错误后如何获取错误信息以及从错误中恢复有了新的方式。原来的内容已经不再适合新版本，因此用新的一节来替代。
+- 《indirect 和嵌套 enum》
+- 《尾递归》
+
+### 修改和删除
+
+- 为了表意明确，有特别的理由的个例除外，将其他所有返回 `()` 的闭包的改写为了返回 `Void`。
+- 《@autoclosure 和 ??》 修正了一处笔误。
+- 《操作符》有几处 `Vector2` 应为 `Vector2D`，修正用词错误。
+- 《typealias 和泛型接口》修正一处表述问题，使得句子读起来更通顺。
+- 《Sequence》中 Sequence 相关的全局方法现在已经被写为接口扩展，因此对说明也进行了相应地更改。
+- 《多元组》中有关错误处理的代码已经被异常机制替代，因此选取了一个新的例子来说明如何使用多元组。
+- 《方法参数名称省略》 Swift 2 中已经统一了各 scope 中的方法名称中的参数规则，因此本节已经没有存在的必要，故删去。
+- 《Swift 命令行工具》编译器的命令行工具在输出文件时的参数发生了变化，对此进行修正。另外在运行命令时省去了已经不必要的 xcrun。
+- 《下标》`Array` 现在的泛型类型占位符变为了 `Element`，另外原来的 `Slice` 被 `ArraySlice` 取代了。更新了代码使其能在新版本下正常工作。
+- 《初始化返回 nil》因为 `Int` 已经有了内建的从 `String` 进行初始化的方法，因此改变了本节的例程。现在使用一个中文到数字的转换初始化方法来进行说明。
+- 《protocol 组合》修正了示例代码中的错误。
+- 《static 和 class》Swift 2 中已经可以用 static 作为通用修饰，因此修改了一些过时的内容。
+- 《可选接口》中加入了关于使用接口扩展来实现接口方法可选的技巧。因为加入了其他内容，这一节也更名为《可选接口和接口扩展》。
+- 《内存管理，weak 和 unowned》新版本中 Playground 也能正确地反应内存状况以及与 ARC 协同工作了，因此去除了必须在项目中运行的条件，另外修改了代码使它们能在 Playground 中正常工作。
+- 《default 参数》中与参数 # 修饰符相关的内容已经过时，删除。`NSLocalizedString` 的补全现在也已经改进，所以不再需要说明。
+- 《正则表达式》`NSRegularExpression` 的初始化方法现在有可能直接抛出异常，使用异常机制重写了本节的示例代码。
+- 《模式匹配》同《正则表达式》，使用异常机制重写了示例代码。
+- 《COpaquePointer 和 C convention》`CFunctionPointer` 在 Swift 2.0 中被删除，现在 C 方法指针可以直接由 Swift 闭包进行无缝转换。重写了该部分内容，添加了关于 `@convention` 标注的说明。
+- 《Foundation 框架》在 Swift 2.0 中 `String` 和 `NSString` 的转换已经有了明确的界限，因此本节内容已经过时，故删去。
+- 《GCD 和延时调用》重新说明了 iOS 8 中对 block 的改进。另外由于 Swift 2 中重新引入了 `performSelector`，对相关内容进行了小幅调整。
+- 《获取对象类型》Swift.Type 现在对于 `print` 和 `debugPrint` 中有了新的实现，进行了补充说明和代码修正。
+- 《类型转换》因为 Objective-C 中对 collection 加入了泛型的支持，现在在 Swift 中使用 Cocoa API 时基本已经不太需要类型转换，故删去。
+- 《局部 scope》添加了关于 `do` 的说明。Swift 2.0 中加入了 `do` 关键字，可以作为局部作用域来使用。
+- 《print 和 debugPrint》现在 `Printable` 和 `DebugPrintable` 接口的名称分别改为了 `CustomStringConvertible` 和 `CustomDebugStringConvertible`。
+- 《Playground 限制》随着 Apple 对 Playground 的改进和修复，原来的一些限制 (特别是内存管理上的限制) 现在已经不复存在。这一节已经没有太大意义，故删去。
+- 《Swizzle》`+load` 方法在 Swift 1.2 中已经不能直接被覆盖使用，另外使用 Swift 实现的 `+load` 方法在运行时也不再被调用，因此需要换为使用 `+initialize` 来实现方法的交换。改写了代码以使其正常工作，另外加入了关于交换方法选择的说明。
+- 《find》因为引入了 protocol extension，像类似 `find` 一类作用在 collection 上的全局方法都已经使用 protocol extension 实现了，因此本节移除。
+- 《Reflection 和 Mirror》`reflect` 方法和 `MirrorType` 类型现在已经变为 Swift 标准库的私有类型，现在我们需要使用 `Mirror` 来获取和使用对象的反射。重写了本节的内容以符合 Swift 2.0 中的反射特性和使用方式。另外，为了避免误导，对反射的使用场合也进行了说明。
+- 《文档注释》Swift 2.0 中文档注释的格式发生了变化，因此对本节内容进行了修改已符合新版本的格式要求。
+- 《Options》原来的 `RawOptionSetType` 在 Swift 2.0 中已经被新的 `OptionSetType` 替代，现在 Options 有了更简洁的表示方法和运算逻辑。另外加入了 Options 集合运算的内容，以及更新了生成 Options 的代码片段。
+- 《Associated Object》作为 Key 值的变量需要是 Optional 类型，因此对原来不正确的示例代码进行了修改。
+- 《Swift 中的测试》Swift 2 中导入了 `@testable`，可以让测试 target 访问到导入的 target 的 internal 代码，因此本节的一些讨论过时了。根据 Swift 2.0 的测试方式重写了本节内容。
+- [其他]：修正了一些用词上的不妥和错别字。
+
 ## 版本 1.2.1 (2015 年 2 月 25 日)
 
 - 《@autoclosure 和 ??》以及其他出现 `@autoclosure` 的章节中，将 `@autoclosure` 的位置进行了调整。现在 `@autoclosure` 作为参数名的修饰，而非参数类型的修饰。
